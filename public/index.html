@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A simple photo and video catalog stored on your server.">
+    <title>Media catalog</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Media catalog home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Media catalog
+      </a>
+      <span id="item-count" class="item-count">0 items</span>
+    </header>
+
+    <main class="page-shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">YOUR LIBRARY</p>
+        <h1 id="page-title">Photos and videos, in one place.</h1>
+        <p>Upload a file to preview it here. Media is stored on this server.</p>
+      </section>
+
+      <section class="upload-panel" aria-labelledby="upload-title">
+        <div class="upload-heading">
+          <div>
+            <h2 id="upload-title">Add to your catalog</h2>
+            <p id="upload-help">Choose a photo or video to upload.</p>
+          </div>
+          <span class="local-label">Local storage</span>
+        </div>
+
+        <form id="upload-form">
+          <label class="file-picker" for="media-file">
+            <span class="picker-title">Choose a file to upload</span>
+            <span class="picker-detail" id="file-details">No file selected</span>
+            <input
+              id="media-file"
+              name="media"
+              type="file"
+              accept="image/jpeg,image/png,image/gif,image/webp,video/mp4,video/webm"
+              required
+            >
+          </label>
+          <button id="upload-button" class="button button-primary" type="submit" disabled>
+            Upload file
+          </button>
+        </form>
+        <p id="upload-status" class="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="catalog-section" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <h2 id="catalog-title">Your media</h2>
+          <button id="refresh-button" class="text-button" type="button">Refresh</button>
+        </div>
+        <p id="catalog-status" class="status" role="status" aria-live="polite"></p>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true"></span>
+          <h3>Nothing here yet</h3>
+          <p>Your uploaded photos and videos will appear here.</p>
+        </div>
+        <div id="media-grid" class="media-grid"></div>
+      </section>
+    </main>
+
+    <template id="media-card-template">
+      <article class="media-card">
+        <div class="preview"></div>
+        <div class="card-body">
+          <div class="card-title-row">
+            <h3 class="media-name"></h3>
+            <span class="media-kind"></span>
+          </div>
+          <p class="media-details"></p>
+          <div class="card-actions">
+            <a class="open-link" target="_blank" rel="noopener">Open file</a>
+            <button class="delete-button" type="button">Delete</button>
+          </div>
+        </div>
+      </article>
+    </template>
+  </body>
+</html>
